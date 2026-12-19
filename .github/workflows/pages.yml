@@ -1,0 +1,89 @@
+name: Portfolio checks and Pages
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run type-check
+      - run: npm run test:content
+      - run: npm run validate:content
+      - run: npm run test:exports
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        base: ["", "/portfolio-test"]
+        content: [authored, fixture]
+    env:
+      NEXT_PUBLIC_BASE_PATH: ${{ matrix.base }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Prepare isolated browser fixtures
+        if: matrix.content == 'fixture'
+        shell: bash
+        run: |
+          fixture_root=$(node --import tsx scripts/seed-fixtures.ts)
+          echo "PORTFOLIO_TEST_MODE=1" >> "$GITHUB_ENV"
+          echo "PORTFOLIO_TEST_CONTENT=$fixture_root" >> "$GITHUB_ENV"
+      - run: npm run build
+      - run: npm run test:e2e
+      - run: CHECK_EXPORT=1 node --import tsx --test tests/export-privacy.test.ts
+      # Test outputs are intentionally never uploaded as GitHub Pages artifacts.
+  release-build:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [checks, browser]
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_BASE_PATH: ${{ vars.PAGES_BASE_PATH || '/my-notebook' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run validate:release
+      - run: npm run build
+      - run: test ! -f out/.fixture-build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: release-build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

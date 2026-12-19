@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@theme {
+  --color-paper: #faf9f5;
+  --color-ink: #202d32;
+  --color-muted: #546569;
+  --color-clay: #98634d;
+  --color-rule: #ded9d2;
+  --color-night: #171c21;
+  --color-night-ink: #e8edeb;
+  --color-night-muted: #b1c1c1;
+  --color-night-clay: #e1b09a;
+  --color-night-rule: #443e39;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+}

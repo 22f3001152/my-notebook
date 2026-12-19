@@ -1,0 +1,28 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+public/content/
+.test-content/
+.test-build/
+playwright-report/
+test-results/
+coverage/
+*.tsbuildinfo
+*.log
+.env*
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Local agent integrations and credential mounts
+.aws/
+.codex/
+.agents/
+
+# Design handoff is local reference material, not application source
+design/

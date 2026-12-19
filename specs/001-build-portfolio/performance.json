@@ -1,0 +1,17 @@
+{
+  "lighthouseVersion": "13.9.0",
+  "url": "http://127.0.0.1:4173/posts/fixture-one/",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "performanceScore": 0.99,
+  "lcpMs": 1051.8848,
+  "cls": 0.0719046531244292
+}
