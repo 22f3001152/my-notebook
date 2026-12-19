@@ -102,3 +102,11 @@ Owner requested publication to 22f3001152/my-notebook. Release target is the exi
 page and authored Architecture post. Portrait presence is optional; supplied portraits still require
 authorization. Local release validation, lint, strict production build and content/privacy checks
 pass for /my-notebook. This update supersedes earlier portrait-presence launch notes.
+
+## GitHub-hosted checks
+
+GitHub Actions run 50451549087 passed checks, all four browser jobs (authored/fixture at root/subpath),
+release validation/build, artifact verification and Pages deployment on main. The downloaded Pages
+artifact contains the compiled portfolio and article. Public-edge verification initially returned
+the older legacy README deployment, which used the same initial commit/build version; a distinct
+release follow-up commit is used to verify automatic push-based publication.

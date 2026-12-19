@@ -1,5 +1,7 @@
 # My Notebook / by Varad
 
+[![Pages checks and deployment](https://github.com/22f3001152/my-notebook/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/22f3001152/my-notebook/actions/workflows/pages.yml)
+
 Repository: [22f3001152/my-notebook](https://github.com/22f3001152/my-notebook).
 
 A lean Next.js App Router portfolio and notebook, statically exported for GitHub Pages.
