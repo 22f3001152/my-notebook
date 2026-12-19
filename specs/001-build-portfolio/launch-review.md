@@ -10,7 +10,8 @@
 - Git repository and Pages configuration are complete: origin is 22f3001152/my-notebook,
   develop is the working branch and main is the production branch. The Pages environment
   permits main; the public project path is /my-notebook.
-- Public deployment and live-host verification after all gates pass. No public site is deployed yet.
+- Initial public deployment and live verification are complete. Later releases follow the same
+  checked main-branch publishing workflow.
 
 ## Local release behavior
 
@@ -29,3 +30,18 @@ Project base path: /my-notebook. GitHub authentication/configuration are complet
 deployment succeeded in run 50451549087. A distinct follow-up commit is being published because
 the earlier legacy README deployment used the same initial commit/build version. Public-edge
 verification remains pending until the portfolio replaces the cached README page.
+
+## Verified live publication
+
+Live site: https://22f3001152.github.io/my-notebook/
+Production commit: 624a1a57f4828cba8e7360917dc8506baee42c3c
+Successful automatic workflow: https://github.com/22f3001152/my-notebook/actions/runs/50452377348
+
+Home, About, Posts and the dual-write reading route returned 200 with the expected portfolio
+content. Fourteen unique image/favicon/CSS/JavaScript references returned 200. An unknown route
+returned the custom 404. No authored PDF or project exists yet, so live PDF/project checks are
+not applicable to this release; fixture-based browser checks cover those capabilities.
+
+All hosted code/content/export checks and all four browser jobs passed before publication.
+The earlier cached legacy README page has been replaced. The remaining five-person usability
+exercise is a follow-up, not a claim of completed human review.
