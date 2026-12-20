@@ -10,9 +10,9 @@ export default async function SiteFrame({
 }) {
   const site = await getSiteContent();
   return (
-    <div className="mx-auto flex min-h-screen max-w-[1100px] flex-col px-5 sm:px-[38px]">
+    <div className="flex min-h-screen flex-col">
       <SiteHeader site={site} active={active} />
-      <main id="main" className="min-w-0 flex-1">
+      <main id="main" className="mx-auto w-full max-w-[1100px] min-w-0 flex-1 px-5 sm:px-[38px]">
         {children}
       </main>
       <SiteFooter site={site} />

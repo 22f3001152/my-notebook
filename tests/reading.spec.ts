@@ -45,3 +45,35 @@ test("core reading remains available without JavaScript", async ({
   }
   await context.close();
 });
+
+test("Mermaid fences hydrate into diagrams on authored posts", async ({
+  page,
+}) => {
+  test.skip(
+    process.env.PORTFOLIO_TEST_MODE === "1",
+    "Fixture content intentionally has no Mermaid diagram",
+  );
+  await page.goto(
+    `${prefix}/posts/camunda-8-getting-started-local-setup/`,
+  );
+  const diagram = page.locator('[role="img"][aria-label="Mermaid diagram"]');
+  await expect(diagram.locator("svg")).toHaveCount(1);
+  await expect(diagram.locator("svg")).toBeVisible();
+  await expect(diagram.locator("pre")).toHaveCount(0);
+  await page.getByRole("button", { name: "Open diagram in enlarged view" }).click();
+  const dialog = page.getByRole("dialog", { name: "Enlarged diagram" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("svg")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+});
+
+test("copy button copies the displayed code", async ({ page, context }) => {
+  test.skip(process.env.PORTFOLIO_TEST_MODE === "1", "Authored tutorial test");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(`${prefix}/posts/camunda-8-getting-started-local-setup/`);
+  const button = page.getByRole("button", { name: "Copy code" }).first();
+  await button.click();
+  await expect(page.getByRole("status").filter({ hasText: "Copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("node --version");
+});
