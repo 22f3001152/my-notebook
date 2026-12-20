@@ -68,12 +68,28 @@ test("Mermaid fences hydrate into diagrams on authored posts", async ({
   await expect(dialog).not.toBeVisible();
 });
 
-test("copy button copies the displayed code", async ({ page, context }) => {
+test("copy button copies the displayed code", async ({ page, context, browserName }) => {
   test.skip(process.env.PORTFOLIO_TEST_MODE === "1", "Authored tutorial test");
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  if (browserName === "chromium") {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  } else {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: async (value: string) => {
+            document.documentElement.dataset.copiedCode = value;
+          },
+        },
+      });
+    });
+  }
   await page.goto(`${prefix}/posts/camunda-8-getting-started-local-setup/`);
   const button = page.getByRole("button", { name: "Copy code" }).first();
   await button.click();
   await expect(page.getByRole("status").filter({ hasText: "Copied" })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("node --version");
+  const copied = browserName === "chromium"
+    ? await page.evaluate(() => navigator.clipboard.readText())
+    : await page.evaluate(() => document.documentElement.dataset.copiedCode);
+  expect(copied).toContain("node --version");
 });
