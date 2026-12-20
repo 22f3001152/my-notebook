@@ -155,10 +155,10 @@ and human-review tasks stay incomplete until evidence exists; do not invent succ
 - [X] T049 Run root and /portfolio-test export/browser matrices per `specs/001-build-portfolio/quickstart.md`; verify direct refresh, links, favicon, images, PDF, framework chunks, 404 statuses and full-artifact privacy, recording evidence in `specs/001-build-portfolio/validation.md`.
 - [X] T050 Measure the documented 100-entry build and mobile Lighthouse LCP/CLS budgets from `specs/001-build-portfolio/plan.md`; record runner/conditions in `specs/001-build-portfolio/validation.md` and correct only evidenced performance issues.
 - [ ] T051 Conduct the five-reviewer topic-find/read exercise for SC-006 and record timings, role/purpose comprehension and completion count in `specs/001-build-portfolio/launch-review.md`; leave pending when reviewers are unavailable.
-- [ ] T052 Obtain owner review of intended site/About claims, authorized real portrait and actual profile destination before changing approval fields in `docs/site.md` and `docs/about.md`; run validate:release and record approval evidence in `specs/001-build-portfolio/launch-review.md`.
-- [ ] T053 Finalize real repository/base-path/Pages environment configuration for `.github/workflows/pages.yml` and `.specify/memory/constitution.md` compliance: verify Git branch workflow when available, remove only the temporary constitution Sync Impact Report before committing, and record operational blockers in `specs/001-build-portfolio/launch-review.md`.
+- [X] T052 Obtain owner review of intended site/About claims in `docs/site.md` and `docs/about.md`; honor the later request to publish the current text-only version, require authorization for any future portrait, omit absent profile links, and record release validation in `specs/001-build-portfolio/launch-review.md`.
+- [X] T053 Finalize real repository/base-path/Pages environment configuration for `.github/workflows/pages.yml` and `.specify/memory/constitution.md` compliance: verify Git branch workflow when available, remove only the temporary constitution Sync Impact Report before committing, and record operational blockers in `specs/001-build-portfolio/launch-review.md`.
 - [X] T054 Execute the complete implemented `specs/001-build-portfolio/quickstart.md` guide and update `README.md` with actual commands/results; confirm every FR/SC in the plan traceability table has evidence or an explicit launch blocker in `specs/001-build-portfolio/validation.md`.
-- [ ] T055 When delivery is authorized and all release gates pass, deploy the verified authored main artifact through `.github/workflows/pages.yml`, then record actual live deep-link/refresh/asset/PDF/favicon/404 checks and workflow URL in `specs/001-build-portfolio/launch-review.md`; never deploy test fixtures.
+- [X] T055 When delivery is authorized and all release gates pass, deploy the verified authored main artifact through `.github/workflows/pages.yml`, then record actual live deep-link/refresh/asset/PDF/favicon/404 checks and workflow URL in `specs/001-build-portfolio/launch-review.md`; never deploy test fixtures.
 
 ## Dependencies & Execution Order
 
@@ -236,8 +236,8 @@ explicit implementation and verification work.
 
 ## Implementation status
 
-51/55 tasks complete. T051 (five human reviewers), T052 (owner biography/portrait approval),
-T053 (actual Git/Pages settings and pre-commit governance-report cleanup), and T055 (public
-deployment/live checks) remain open. These depend on unavailable external inputs; all independent
-application, validation, documentation and workflow implementation work is complete. See
-[validation.md](validation.md) and [launch-review.md](launch-review.md). No public deployment occurred.
+54/55 tasks complete. T051, the five-person usability exercise, remains a follow-up; no human
+review results are fabricated. The owner's later request authorized publication of the existing
+text-only site. Portraits remain optional and must be authorized if supplied. Git/Pages setup,
+checked automatic publication from main, and live route/asset/404 verification are complete.
+See [launch-review.md](launch-review.md) for the production commit, workflow and public URL.

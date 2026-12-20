@@ -5,7 +5,7 @@ import { publicUrl } from "@/lib/urls";
 import MarkdownBody from "./markdown-body";
 export default function EntryReading({ entry }: { entry: Post | Project }) {
   return (
-    <article className="mx-auto max-w-[72ch] py-11">
+    <article className="relative left-1/2 w-[calc(100vw-2.5rem)] max-w-[1100px] -translate-x-1/2 py-11">
       <Link
         className="inline-flex min-h-11 items-center text-sm text-clay hover:underline dark:text-night-clay"
         href={entry.kind === "post" ? "/posts/" : "/"}

@@ -10,7 +10,7 @@ export default function SiteHeader({
   active?: "Home" | "Posts" | "About";
 }) {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-b border-rule py-6 dark:border-night-rule">
+    <header className="flex w-full flex-wrap items-center justify-between gap-x-8 gap-y-5 border-b border-rule px-5 py-6 sm:px-[38px] dark:border-night-rule">
       <Link
         href="/"
         className="flex items-center gap-3"

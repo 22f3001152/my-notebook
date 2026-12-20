@@ -110,3 +110,11 @@ release validation/build, artifact verification and Pages deployment on main. Th
 artifact contains the compiled portfolio and article. Public-edge verification initially returned
 the older legacy README deployment, which used the same initial commit/build version; a distinct
 release follow-up commit is used to verify automatic push-based publication.
+
+## Verified GitHub Pages publication
+
+Automatic push workflow 50452377348 succeeded for main commit 624a1a57f4828cba8e7360917dc8506baee42c3c.
+https://22f3001152.github.io/my-notebook/ now serves the compiled portfolio. Home/About/Posts/dual-write
+reading routes return 200, fourteen local asset references return 200, and the custom not-found
+route returns 404. HTTPS is enforced. All four hosted browser matrices and all release checks pass.
+Development remains on develop; merging into main triggers checked automatic publication.
